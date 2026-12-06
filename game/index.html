@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starforge Survey — chart five discoveries before the tanks run dry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" aria-label="Ship status">
+    <div class="brand"><span class="brand-mark">✦</span> STARFORGE SURVEY</div>
+    <div class="meter" id="fuel-meter">
+      <span class="meter-label">⛽ Fuel</span>
+      <span class="bar"><span class="bar-fill fuel-fill" id="fuel-fill"></span></span>
+      <strong id="fuel-value">100</strong>
+    </div>
+    <div class="meter" id="hull-meter">
+      <span class="meter-label">🛡 Hull</span>
+      <span class="bar"><span class="bar-fill hull-fill" id="hull-fill"></span></span>
+      <strong id="hull-value">100</strong>
+    </div>
+    <div class="hud-chip" id="discovery-chip">🔭 Discoveries <strong id="discovery-value">0 / 5</strong></div>
+    <div class="hud-chip">Jumps <strong id="jump-value">0</strong></div>
+    <div class="hud-chip dim">Chart <strong id="seed-value">—</strong></div>
+    <button id="mute-btn" class="icon-btn" title="Toggle sound (M)" aria-label="Toggle sound">♪</button>
+  </header>
+
+  <main id="stage">
+    <section id="map-wrap">
+      <canvas id="map" width="880" height="640" aria-label="Star map. Click a linked system to jump, or use arrow keys and Enter."></canvas>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="map-legend">
+        <span><i class="dot dot-ship"></i> you</span>
+        <span><i class="dot dot-unknown"></i> unscanned</span>
+        <span><i class="dot dot-found"></i> discovery</span>
+        <span><i class="dot dot-cache"></i> fuel cache</span>
+        <span><i class="lane lane-safe"></i> safe lane</span>
+        <span><i class="lane lane-sling"></i> slingshot lane: cheap, risky</span>
+      </div>
+    </section>
+
+    <aside id="panel">
+      <section class="card" id="system-card">
+        <h2 id="system-name">Forge Dock</h2>
+        <p id="system-desc">Your survey ship waits at the dock.</p>
+        <p id="route-info" class="route-info">Pick a linked system to plot a jump.</p>
+        <div class="actions">
+          <button id="scan-btn" class="primary-btn">📡 Scan system <kbd>S</kbd></button>
+          <button id="jump-btn" class="ghost-btn" disabled>Jump <kbd>Enter</kbd></button>
+        </div>
+      </section>
+
+      <section class="card grow" id="log-card">
+        <h3>Discovery log</h3>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+
+      <section class="card controls-card">
+        <h3>Controls</h3>
+        <ul>
+          <li><b>Click</b> a linked system — jump there</li>
+          <li><b>← ↑ ↓ →</b> aim at a neighbour, <b>Enter</b> jump</li>
+          <li><b>Q / E</b> cycle neighbours · <b>S</b> scan · <b>R</b> restart · <b>M</b> mute</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <p class="eyebrow" id="overlay-eyebrow">A one-ship survey of the Starforge Reach</p>
+      <h1 id="overlay-title">Starforge Survey</h1>
+      <p id="overlay-story">
+        You captain the survey ship <em>Anvil of Dawn</em>. The Reach is uncharted,
+        your tanks are finite, and the Guild pays only for proof: bring back
+        <strong>five discoveries</strong> before the fuel — or the hull — gives out.
+      </p>
+      <div id="overlay-rules">
+        <div class="rule"><span>✦</span><p><b>Jump lane to lane.</b> Every jump burns fuel; the price is printed on the lane before you commit.</p></div>
+        <div class="rule"><span>📡</span><p><b>Scan every system</b> (S or the Scan button). Scans reveal resources, ruins, life — and hint at what neighbours hide.</p></div>
+        <div class="rule twist"><span>☄</span><p><b>The twist — slingshot lanes.</b> Long amber lanes are <b>40% cheaper</b> than their distance, but riding one risks an anomaly: hull damage, a fuel leak… or a bonus find.</p></div>
+        <div class="rule"><span>🏁</span><p><b>Win</b> at 5 discoveries. <b>Lose</b> if fuel strands you or the hull breaks. Fuel caches and repair yards are out there — if you scan for them.</p></div>
+      </div>
+      <p id="overlay-controls">Click a linked system, or aim with <b>arrow keys</b> and press <b>Enter</b>. <b>S</b> scans, <b>Q/E</b> cycles neighbours, <b>R</b> restarts.</p>
+      <button id="start-btn" class="primary-btn big">Launch the survey ▸</button>
+      <p class="fineprint" id="overlay-fineprint">A fresh seeded chart every run. No two Reaches alike.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
